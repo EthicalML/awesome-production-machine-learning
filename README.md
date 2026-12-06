@@ -334,6 +334,7 @@ Please review our [CONTRIBUTING.md](https://github.com/EthicalML/awesome-product
 
 
 ## Evaluation and Monitoring
+* [AI Cloud Status Monitor MCP](https://github.com/theluckystrike/ai-cloud-status-monitor-mcp) ![](https://img.shields.io/github/stars/theluckystrike/ai-cloud-status-monitor-mcp.svg?cacheSeconds=172800) - Unified live operational status, component health, and incident monitoring for OpenAI, Anthropic, and Vercel over MCP with zero API keys.
 * [AlpacaEval](https://github.com/tatsu-lab/alpaca_eval) ![](https://img.shields.io/github/stars/tatsu-lab/alpaca_eval.svg?cacheSeconds=172800) - AlpacaEval is an automatic evaluator for instruction-following language models.
 * [ANN-Benchmarks](https://github.com/erikbern/ann-benchmarks) ![](https://img.shields.io/github/stars/erikbern/ann-benchmarks.svg?cacheSeconds=172800) - ANN-Benchmarks is a benchmarking environment for approximate nearest neighbor algorithms search.
 * [ARES](https://github.com/stanford-futuredata/ARES) ![](https://img.shields.io/github/stars/stanford-futuredata/ARES.svg?cacheSeconds=172800) - ARES is a framework for automatically evaluating Retrieval-Augmented Generation (RAG) models.
