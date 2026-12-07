@@ -179,6 +179,7 @@ Please review our [CONTRIBUTING.md](https://github.com/EthicalML/awesome-product
 * [TabGAN](https://github.com/Diyago/Tabular-data-generation) ![](https://img.shields.io/github/stars/Diyago/Tabular-data-generation.svg?cacheSeconds=172800) - Synthetic tabular data generation using GANs (CTGAN), Diffusion Models, and LLMs with adversarial filtering, privacy metrics, and sklearn integration.
 * [ViPE](https://github.com/nv-tlabs/vipe) ![](https://img.shields.io/github/stars/nv-tlabs/vipe.svg?cacheSeconds=172800) - ViPE is a spatial AI tool for annotating camera poses and dense depth maps from raw videos.
 * [YData Synthetic](https://github.com/Data-Centric-AI-Community/fg-data-synthetic) ![](https://img.shields.io/github/stars/Data-Centric-AI-Community/fg-data-synthetic.svg?cacheSeconds=172800) - YData Synthetic is a package to generate synthetic tabular and time-series data leveraging the state of the art generative models.
+* [SpecStream](https://specstream.ai/data) : Live web data engine offering cited web search, clean URL extraction, and 20.45M+ structured CSV datasets across 121 families and 28 languages via REST API and MCP.
 
 ## Data Pipeline
 * [Apache Airflow](https://github.com/apache/airflow) ![](https://img.shields.io/github/stars/apache/airflow.svg?cacheSeconds=172800) - Data Pipeline framework built in Python, including scheduler, DAG definition and a UI for visualisation.
