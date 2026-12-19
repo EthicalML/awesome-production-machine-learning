@@ -5,8 +5,11 @@ Reports entries whose upstream repository is archived, has had no push in over
 12 months, or has moved to a new owner/name. Standard library only; uses the
 GITHUB_TOKEN already available to Actions.
 
-A repository is only reported as unreachable when GitHub answers NOT_FOUND for
-it twice: once in its batch and again in a query of its own. Anything that
+A repository is only reported as unreachable when GraphQL answers NOT_FOUND for
+it twice, once in its batch and again in a query of its own, and the public
+REST endpoint then answers 404 as well. GraphQL can answer NOT_FOUND to the
+Actions token for a repository that is public and live, so asking it a second
+time proves nothing on its own. Anything that
 merely failed to answer — a rate limit, a timeout, a transient backend error —
 is retried, and if it still has not answered it is listed as "could not be
 checked" rather than counted as a finding. A question the API declined to
@@ -103,8 +106,9 @@ def post(token, repos):
 def rest_lookup(repo, reasons):
     """Look one repository up through the public REST API, without a token.
 
-    Returns the same fields the GraphQL query asks for, or None if GitHub did
-    not answer, in which case the reason is recorded in `reasons`.
+    Returns (fields, gone). `fields` holds what the GraphQL query asks for, or
+    is None if GitHub did not answer, in which case the reason is recorded in
+    `reasons`. `gone` is True only when REST answered 404.
     """
     req = urllib.request.Request(
         REST_REPO + repo,
@@ -115,15 +119,15 @@ def rest_lookup(repo, reasons):
             meta = json.load(resp)
     except urllib.error.HTTPError as exc:
         reasons[repo] = f"{reasons.get(repo, 'no answer')}; REST lookup answered HTTP {exc.code}"
-        return None
+        return None, exc.code == 404
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
         reasons[repo] = f"{reasons.get(repo, 'no answer')}; REST lookup failed: {exc}"
-        return None
+        return None, False
     return {
         "nameWithOwner": meta["full_name"],
         "isArchived": meta["archived"],
         "pushedAt": meta["pushed_at"],
-    }
+    }, False
 
 
 def sweep(token, repos, resolved, not_found, size, reasons):
@@ -187,7 +191,7 @@ def main():
     # Ask the public REST endpoint about whatever GraphQL would not answer.
     unchecked = []
     for repo in sorted(pending):
-        meta = rest_lookup(repo, reasons)
+        meta, _gone = rest_lookup(repo, reasons)
         if meta:
             resolved[repo] = meta
         else:
@@ -201,7 +205,17 @@ def main():
         if confirm_resolved:
             resolved.update(confirm_resolved)
         elif confirm_missing:
-            missing.append(repo)
+            # GraphQL said NOT_FOUND twice, but it has said that to the Actions
+            # token about microsoft/onnxruntime, which is public and active.
+            # Only a 404 from the public REST endpoint confirms the project is gone.
+            reasons[repo] = "GraphQL answered NOT_FOUND twice"
+            meta, gone = rest_lookup(repo, reasons)
+            if meta:
+                resolved[repo] = meta
+            elif gone:
+                missing.append(repo)
+            else:
+                unchecked.append(repo)
         else:
             unchecked.extend(still_pending)
 
@@ -258,7 +272,7 @@ def main():
     section(
         "Unreachable (deleted or private)",
         missing,
-        lambda r: f"- `{r}` — GitHub answered NOT_FOUND twice",
+        lambda r: f"- `{r}` — GraphQL answered NOT_FOUND twice and REST answered 404",
     )
     if unchecked:
         section(

@@ -52,7 +52,12 @@ class FakeResponse:
 REST = re.compile(r"/repos/([^/]+/[^/]+)$")
 
 # GraphQL error type for each non-"ok" verdict. Anything else is transient.
-ERROR_TYPES = {"not_found": "NOT_FOUND", "forbidden": "FORBIDDEN"}
+ERROR_TYPES = {
+    "not_found": "NOT_FOUND",
+    "forbidden": "FORBIDDEN",
+    "hidden": "NOT_FOUND",
+    "hidden_rest_down": "NOT_FOUND",
+}
 
 
 def rest_answer(request, verdict):
@@ -61,9 +66,18 @@ def rest_answer(request, verdict):
     "forbidden" models an organisation that refuses the Actions token over
     GraphQL but serves its public repository to anyone: REST answers, and the
     repository turns out to be archived.
+
+    "hidden" models a public, live repository that GraphQL answers NOT_FOUND
+    for under the Actions token, as it did for microsoft/onnxruntime in
+    December 2026. REST answers normally. "hidden_rest_down" is the same, but
+    REST fails too, so nothing is known.
     """
     repo = REST.search(request.full_url).group(1)
     answer = verdict(repo)
+    if answer == "hidden":
+        return FakeResponse(
+            {"full_name": repo, "archived": False, "pushed_at": "2026-09-01T00:00:00Z"}
+        )
     if answer in ("ok", "forbidden"):
         return FakeResponse(
             {
@@ -210,6 +224,28 @@ class CurrencyCheckTest(unittest.TestCase):
 
         findings, report = run(verdict)
         self.assertIn("_None._", section(report, "Unreachable"))
+        self.assertEqual(findings, 0)
+
+    def test_not_found_from_graphql_alone_is_not_called_deleted(self):
+        """The bug this guards: the December 2026 report listed
+        microsoft/onnxruntime as unreachable because GraphQL answered NOT_FOUND
+        twice, though the repository was public and pushed that day."""
+        findings, report = run(lambda repo: "hidden" if repo == "octo/deleted" else "ok")
+        self.assertIn("_None._", section(report, "Unreachable"))
+        self.assertNotIn("Could not be checked", report)
+        self.assertEqual(findings, 0)
+
+    def test_not_found_with_rest_down_is_unchecked_not_deleted(self):
+        """If REST cannot confirm either, nothing is known about the project."""
+        findings, report = run(
+            lambda repo: "hidden_rest_down" if repo == "octo/deleted" else "ok"
+        )
+        self.assertIn("_None._", section(report, "Unreachable"))
+        line = next(
+            l for l in section(report, "Could not be checked").splitlines() if "octo/deleted" in l
+        )
+        self.assertIn("GraphQL answered NOT_FOUND twice", line)
+        self.assertIn("REST lookup answered HTTP 503", line)
         self.assertEqual(findings, 0)
 
     def test_a_query_wide_error_does_not_delete_the_whole_list(self):
