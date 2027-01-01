@@ -423,11 +423,12 @@ Please review our [CONTRIBUTING.md](https://github.com/EthicalML/awesome-product
 * [Hopsworks Feature Store](https://github.com/logicalclocks/feature-store-api) ![](https://img.shields.io/github/stars/logicalclocks/feature-store-api.svg?cacheSeconds=172800) - Offline/Online Feature Store for ML [(Video)](https://www.youtube.com/watch?v=N1BjPk1smdg).
 
 ## Industry-strength Anomaly Detection
-* [Alibi Detect](https://github.com/SeldonIO/alibi-detect) ![](https://img.shields.io/github/stars/SeldonIO/alibi-detect.svg?cacheSeconds=172800) - alibi-detect is a Python package focused on outlier, adversarial and concept drift detection.
-* [Darts](https://github.com/unit8co/darts) ![](https://img.shields.io/github/stars/unit8co/darts.svg?cacheSeconds=172800) - Darts is a library for user-friendly forecasting and anomaly detection on time series.
-* [Deequ](https://github.com/awslabs/deequ) ![](https://img.shields.io/github/stars/awslabs/deequ.svg?cacheSeconds=172800) - A library built on top of Apache Spark for defining "unit tests for data", which measure data quality in large datasets.
-* [PyOD](https://github.com/yzhao062/pyod) ![](https://img.shields.io/github/stars/yzhao062/pyod.svg?cacheSeconds=172800) - A Python Toolbox for Scalable Outlier Detection (Anomaly Detection).
-* [TFDV](https://github.com/tensorflow/data-validation) ![](https://img.shields.io/github/stars/tensorflow/data-validation.svg?cacheSeconds=172800) - TFDV (Tensorflow Data Validation) is a library for exploring and validating machine learning data.
+* [Alibi Detect](https://github.com/SeldonIO/alibi-detect) ![](https://img.shields.io/github/stars/SeldonIO/alibi-detect.svg?cacheSeconds=86400) - alibi-detect is a Python package focused on outlier, adversarial and concept drift detection.
+* [Darts](https://github.com/unit8co/darts) ![](https://img.shields.io/github/stars/unit8co/darts.svg?cacheSeconds=86400) - Darts is a library for user-friendly forecasting and anomaly detection on time series.
+* [Deequ](https://github.com/awslabs/deequ) ![](https://img.shields.io/github/stars/awslabs/deequ.svg?cacheSeconds=86400) - A library built on top of Apache Spark for defining "unit tests for data", which measure data quality in large datasets.
+* [PyOD](https://github.com/yzhao062/pyod) ![](https://img.shields.io/github/stars/yzhao062/pyod.svg?cacheSeconds=86400) - A Python Toolbox for Scalable Outlier Detection (Anomaly Detection).
+* [TFDV](https://github.com/tensorflow/data-validation) ![](https://img.shields.io/github/stars/tensorflow/data-validation.svg?cacheSeconds=86400) - TFDV (Tensorflow Data Validation) is a library for exploring and validating machine learning data.
+* [EV-QA-Framework](https://github.com/remontsuri/EV-QA-Framework) - ML-powered QA framework for EV battery systems. Combines Isolation Forest anomaly detection with LSTM-based State of Health prediction, CAN bus emulation, and a real-time dashboard.
 
 ## Industry Strength Computer Vision
 * [CameraTraps](https://github.com/microsoft/Biodiversity) ![](https://img.shields.io/github/stars/microsoft/Biodiversity.svg?cacheSeconds=172800) - CameraTraps (PyTorch Wildlife) is a collaborative deep learning framework for wildlife image analysis, providing detection and classification models trained on large-scale camera trap datasets.
