@@ -99,6 +99,7 @@ Please review our [CONTRIBUTING.md](https://github.com/EthicalML/awesome-product
 * [Perpetual](https://github.com/perpetual-ml/perpetual) ![](https://img.shields.io/github/stars/perpetual-ml/perpetual.svg?cacheSeconds=172800) - A gradient boosting machine that doesn't need hyperparameter optimization, with a simple budget parameter to control model complexity.
 * [TPOT](https://github.com/epistasislab/tpot) ![](https://img.shields.io/github/stars/epistasislab/tpot.svg?cacheSeconds=172800) - Automation of sklearn pipeline creation (including feature selection, pre-processor, etc.).
 * [tsfresh](https://github.com/blue-yonder/tsfresh) ![](https://img.shields.io/github/stars/blue-yonder/tsfresh.svg?cacheSeconds=172800) - Automatic extraction of relevant features from time series.
+* [AI Chat Exporter](https://neocortexai.in/ai-chat-exporter) - Local Chrome extension to export ChatGPT, Claude, Gemini, and DeepSeek conversations to PDF, Markdown, and JSON.
 
 ## Computation and Communication Optimisation
 
